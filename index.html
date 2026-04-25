@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Jay ❤️</title>
+    <link rel="stylesheet" href="design.css">
+</head>
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+    <h2>Touch the screen first 💖</h2>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+
+    <!-- HEART TEXT -->
+    <svg viewBox="0 0 500 500" class="heart-svg">
+        <path id="heartPath"
+            d="M250,420 
+               C80,260 40,140 150,90 
+               C210,50 250,130 250,160 
+               C250,130 290,50 350,90 
+               C460,140 420,260 250,420 Z"
+            fill="none"/>
+
+        <text>
+            <textPath href="#heartPath">
+                I LOVE YOU ❤️ I LOVE YOU ❤️ I LOVE YOU ❤️ I LOVE YOU ❤️ I LOVE YOU ❤️ I LOVE YOU ❤️ I LOVE YOU ❤️ I LOVE YOU ❤️ I LOVE YOU ❤️
+            </textPath>
+        </text>
+    </svg>
+
+    <!-- MESSAGE BOX -->
+    <div class="box">
+        <h1>For Jay 💕</h1>
+        <p id="typing"></p>
+    </div>
+
+    <!-- CATS -->
+    <div id="cats"></div>
+
+</div>
+
+<script>
+const intro = document.getElementById("intro");
+const main = document.getElementById("main");
+const typingEl = document.getElementById("typing");
+const catsContainer = document.getElementById("cats");
+
+const text = `See ya, tomorrow Asawashark.
+Pagaling ka. I love you! ❤️`;
+
+main.style.display = "none";
+
+function startApp() {
+    intro.style.display = "none";
+    main.style.display = "flex";
+    startTyping();
+    startCats();
+}
+
+intro.addEventListener("click", startApp);
+intro.addEventListener("touchstart", startApp);
+
+// Typing
+function startTyping() {
+    let i = 0;
+    function type() {
+        if (i < text.length) {
+            typingEl.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(type, 40);
+        }
+    }
+    type();
+}
+
+// 🐱 POPPING CAT IMAGES
+const catImages = [
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR12HuxZ2B1dt_5mAPVEToV4vHYyYXHg-GdKw&s",
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQI8Ou93cRnX4lyijpLMct5Th3El3fqVXJn5A&s",
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQT4GfbqQzVM9FZ-sAbwfOhsmHOD4JU5OZhwg&s",
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmZc8tQkAQhQyyp7CuTiJ_wHPSx1njuuHZog&s"
+];
+
+function createCat() {
+    const cat = document.createElement("img");
+    cat.src = catImages[Math.floor(Math.random() * catImages.length)];
+    cat.classList.add("cat");
+
+    cat.style.left = Math.random() * 100 + "vw";
+
+    catsContainer.appendChild(cat);
+
+    setTimeout(() => {
+        cat.remove();
+    }, 5000);
+}
+
+function startCats() {
+    setInterval(createCat, 1500);
+}
+</script>
+
+</body>
+</html>
